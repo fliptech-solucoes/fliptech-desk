@@ -280,6 +280,15 @@ jobs:
               Write-Host "Ingore the printer driver error."
           }
 
+      - name: Renomear executável para FlipTechDesk.exe
+        # O instalador do RustDesk procura <nome do app>.exe na pasta de instalação,
+        # então o executável precisa ter o mesmo nome do app (FlipTechDesk).
+        shell: bash
+        run: |
+          test -f ./rustdesk/rustdesk.exe
+          mv ./rustdesk/rustdesk.exe ./rustdesk/FlipTechDesk.exe
+          ls ./rustdesk/*.exe
+
       - name: find Runner.res
         # Windows: find Runner.res (compiled from ./flutter/windows/runner/Runner.rc), copy to ./Runner.res
         # Runner.rc does not contain actual version, but Runner.res does
@@ -317,7 +326,7 @@ jobs:
           sed -i '/dpiAware/d' res/manifest.xml
           pushd ./libs/portable
           pip3 install -r requirements.txt
-          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
+          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/FlipTechDesk.exe
           popd
           mkdir -p ./SignOutput
           mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/fliptech-desk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe
