@@ -163,6 +163,8 @@ class _InstallPageBodyState extends State<_InstallPageBody>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // FlipTech: logo e ícone no topo do instalador
+              Center(child: loadLogo()).marginOnly(bottom: 12),
               Text(translate('Installation'),
                   style: Theme.of(context).textTheme.headlineMedium),
               Table(
