@@ -11,6 +11,8 @@ on:
     paths-ignore:
       - "docs/**"
       - "**.md"
+      - "flutter/android/**"
+      - ".github/workflows/fliptech-desk-android.yml"
 
 permissions:
   contents: read

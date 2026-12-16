@@ -22,3 +22,9 @@ Os avisos de copyright do RustDesk (Purslane Tech Pte. Ltd.) foram mantidos.
 4. Ao terminar (cerca de 1 hora), o arquivo `fliptech-desk-<versão>-x86_64.exe` fica em **Artifacts**, na página da execução.
 
 O executável sai sem assinatura de código, então o Windows mostra um aviso do SmartScreen na primeira vez.
+
+## App Android (APK de teste)
+
+- Nome "FlipTech Desk", ícone FlipTech e identificador próprio `br.com.fliptech.desk`, para instalar ao lado do RustDesk original (`flutter/android/app`).
+- O workflow **FlipTech Desk (Android)** gera `fliptech-desk-<versão>-aarch64.apk` (celulares atuais) e `-armv7.apk` (celulares antigos) em **Artifacts**.
+- O APK é assinado com a chave de teste criada em cada build. Para instalar uma versão nova, desinstale a anterior antes. Uma chave fixa fica para a versão final.
