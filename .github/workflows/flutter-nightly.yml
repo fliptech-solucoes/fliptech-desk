@@ -8,6 +8,8 @@ on:
 
 jobs:
   run-flutter-nightly-build:
+    # FlipTech: não roda na cópia da FlipTech (só no projeto original)
+    if: github.repository == 'rustdesk/rustdesk'
     uses: ./.github/workflows/flutter-build.yml
     secrets: inherit
     with:

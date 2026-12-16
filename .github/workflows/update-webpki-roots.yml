@@ -24,6 +24,8 @@ concurrency:
 
 jobs:
   update:
+    # FlipTech: não roda na cópia da FlipTech (só no projeto original)
+    if: github.repository == 'rustdesk/rustdesk'
     runs-on: ubuntu-latest
     permissions:
       contents: write
